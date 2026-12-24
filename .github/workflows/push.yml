@@ -1,0 +1,18 @@
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pr1
+          token: ${{ github.token }}
+      - run: |
+          git config user.name notes
+          git config user.email notes@example.com
+          echo workflowpush >> README.md
+          git commit -am "workflow push"
+          git push origin HEAD:pr1
